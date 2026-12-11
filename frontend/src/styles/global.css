@@ -1,0 +1,116 @@
+:root {
+  --navy: #0f172a;
+  --indigo: #4f46e5;
+  --purple: #8b5cf6;
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--navy) 0%, #312e81 100%);
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--indigo);
+  background: #eef2ff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.logo {
+  font-size: 2.4rem;
+  color: var(--navy);
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 6px 0 28px;
+}
+
+.status-box {
+  text-align: left;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.status-box h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.status {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.status-ok { color: var(--success); }
+.status-error { color: var(--danger); }
+.status-loading { color: var(--muted); }
+
+.details {
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.details li { padding: 2px 0; }
+
+.btn {
+  background: var(--indigo);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover:not(:disabled) { background: #4338ca; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
