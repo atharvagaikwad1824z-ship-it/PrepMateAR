@@ -1,0 +1,11 @@
+export default function Spinner() {
+  return <span className="spinner" role="status" aria-label="Loading" />
+}
+
+export function FullPageSpinner() {
+  return (
+    <div className="fullpage-center">
+      <Spinner />
+    </div>
+  )
+}

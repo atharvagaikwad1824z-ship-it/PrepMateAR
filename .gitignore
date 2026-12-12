@@ -1,19 +1,25 @@
+
 # Python
 backend/venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 
-# Environment & secrets
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+!**/.env.example
+
+# Databases
 *.db
 *.sqlite3
 
-# Node
+# Node.js
 node_modules/
 dist/
 
-# OS / editor
+# OS and editor
 .DS_Store
 Thumbs.db
 .vscode/
