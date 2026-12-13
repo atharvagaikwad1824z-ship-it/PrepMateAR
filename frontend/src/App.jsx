@@ -8,7 +8,12 @@ import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import ComingSoonPage from './pages/ComingSoonPage'
 import NotFoundPage from './pages/NotFoundPage'
-
+import HistoryPage from './pages/HistoryPage'
+import NewInterviewPage from './pages/NewInterviewPage'
+import InterviewPage from "./pages/InterviewPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
+import RecommendationsPage from './pages/RecommendationsPage'
+import ProfilePage from './pages/ProfilePage'
 export default function App() {
   return (
     <Routes>
@@ -24,56 +29,12 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route
-            path="/interview/new"
-            element={
-              <ComingSoonPage
-                title="New Interview"
-                phase="Phase 5"
-                description="Choose your job role, topic, difficulty, number of questions and interview type."
-              />
-            }
-          />
-          <Route
-            path="/history"
-            element={
-              <ComingSoonPage
-                title="Interview History"
-                phase="Phase 9"
-                description="Review every past attempt, open detailed reports and compare sessions."
-              />
-            }
-          />
-          <Route
-            path="/analytics"
-            element={
-              <ComingSoonPage
-                title="Analytics"
-                phase="Phase 11"
-                description="Charts for your score trend, topic-wise comparison and improvement."
-              />
-            }
-          />
-          <Route
-            path="/recommendations"
-            element={
-              <ComingSoonPage
-                title="Recommendations"
-                phase="Phase 10"
-                description="Personalised revision topics and practice sessions based on your weak areas."
-              />
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ComingSoonPage
-                title="Profile"
-                phase="Phase 5"
-                description="Edit your name, target role, experience level and preferred topics."
-              />
-            }
-          />
+          <Route path="/interview/new" element={<NewInterviewPage />} />         
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/interview/:interviewId" element={<InterviewPage />} />
+          <Route path="/analytics" element={<AnalyticsPage />} />
+          <Route path="/recommendations"element={<RecommendationsPage />}/>
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
       </Route>
 

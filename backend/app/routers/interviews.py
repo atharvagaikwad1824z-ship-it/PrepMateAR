@@ -109,11 +109,86 @@ def get_interview_by_id(
 
     if not interview:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=404,
             detail="Interview session not found",
         )
 
     return interview
+
+
+# --------------------------------------------------
+# GET COMPLETED INTERVIEW DETAILS
+# --------------------------------------------------
+
+@router.get("/{interview_id}/details")
+def get_interview_details(
+    interview_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    interview = (
+        db.query(InterviewSession)
+        .filter(
+            InterviewSession.id == interview_id,
+            InterviewSession.user_id == current_user.id,
+        )
+        .first()
+    )
+
+    if not interview:
+        raise HTTPException(
+            status_code=404,
+            detail="Interview session not found",
+        )
+
+    questions = (
+        db.query(InterviewQuestion)
+        .filter(InterviewQuestion.session_id == interview_id)
+        .order_by(InterviewQuestion.order_index)
+        .all()
+    )
+
+    question_details = []
+
+    for question in questions:
+        answer = question.answer
+        evaluation = answer.evaluation if answer else None
+
+        question_details.append({
+            "id": question.id,
+            "order_index": question.order_index,
+            "question_text": question.question_text,
+            "topic": question.topic,
+            "difficulty": question.difficulty,
+
+            "answer": {
+                "id": answer.id,
+                "answer_text": answer.answer_text,
+                "is_skipped": answer.is_skipped,
+            } if answer else None,
+
+            "evaluation": {
+                "correctness_score": evaluation.correctness_score,
+                "relevance_score": evaluation.relevance_score,
+                "completeness_score": evaluation.completeness_score,
+                "clarity_score": evaluation.clarity_score,
+                "final_score": evaluation.final_score,
+                "detailed_feedback": evaluation.detailed_feedback,
+                "positive_aspects": evaluation.positive_aspects,
+                "missing_concepts": evaluation.missing_concepts,
+                "suggested_improvements": evaluation.suggested_improvements,
+            } if evaluation else None,
+        })
+
+    return {
+        "interview_id": interview.id,
+        "job_role": interview.job_role,
+        "topic": interview.topic,
+        "difficulty": interview.difficulty,
+        "overall_score": interview.overall_score,
+        "status": interview.status,
+        "questions": question_details,
+    }
 
 
 # --------------------------------------------------
@@ -137,17 +212,16 @@ def start_interview(
 
     if not interview:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=404,
             detail="Interview session not found",
         )
 
     if interview.status == "completed":
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=400,
             detail="This interview has already been completed",
         )
 
-    # Return existing questions if already started
     if interview.status == "in_progress":
         existing_questions = (
             db.query(InterviewQuestion)
@@ -200,7 +274,7 @@ def start_interview(
     except Exception:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=500,
             detail="Failed to start interview",
         )
 
@@ -250,7 +324,7 @@ def finish_interview(
 
     if not interview:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=404,
             detail="Interview session not found",
         )
 
@@ -263,7 +337,7 @@ def finish_interview(
 
     if interview.status != "in_progress":
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=400,
             detail="Only in-progress interviews can be completed",
         )
 
@@ -291,13 +365,13 @@ def finish_interview(
     except ValueError as error:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=400,
             detail=str(error),
         )
 
     except Exception:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=500,
             detail="Failed to complete interview",
         )
